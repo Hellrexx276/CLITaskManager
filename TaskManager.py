@@ -1,10 +1,12 @@
+import json
+
 class TaskManager:
     def __init__(self):
         self.tasks = []
 
     def add_task(self, task):
         self.tasks.append(task)
-        #self.save_tasks()
+        self.save_tasks()
         print(f"{task.title} successfully added!")
 
         
@@ -21,7 +23,7 @@ class TaskManager:
         try:
             removed_task = self.tasks.pop( index - 1)
             print(f"{removed_task.title} removed successfully!")
-            #self.save_tasks()
+            self.save_tasks()
         except IndexError:
             print("Invalid Task Number")
 
@@ -34,4 +36,32 @@ class TaskManager:
                 found = True
         if found == False:
             print(f"No Task such as {title} exists!")
-        #self.save_tasks()
+        self.save_tasks()
+
+    def save_tasks(self):
+        data = []
+
+        for task in self.tasks:
+            data.append({
+                "title" : task.title,
+                "completed" : task.completed
+            })
+
+        with open("tasks.json", "w") as file:
+            json.dump(data, file, indent=4)
+
+    def load_tasks(self):
+        try:
+            with open("tasks.json", "r") as file:
+                data = json.load(file)
+
+            for item in data:
+                task = Task(item["title"])
+
+                if item["completed"]:
+                    task.task_done()
+
+                self.tasks.append(task)
+
+        except FileNotFoundError:
+            pass

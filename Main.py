@@ -2,7 +2,7 @@ from Task import Task
 from TaskManager import TaskManager
 
 manager = TaskManager()
-#manager.load_tasks()
+manager.load_tasks()
 
 while True:
     print("CLI Task Manager")
