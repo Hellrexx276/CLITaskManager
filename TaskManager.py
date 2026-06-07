@@ -1,5 +1,5 @@
 import json
-from Task import Task 
+from Task import Task, get_priority 
 
 class TaskManager:
     def __init__(self):
@@ -14,10 +14,11 @@ class TaskManager:
     def view_task(self):
         print("Tasks: ")
         found = False
-        for i, task in enumerate(self.tasks, start = 1):
-            print(f"{i}. {task.title} | Status: {task.status()}")
+        sorted_tasks = sorted(self.tasks, key=get_priority)
+        for i, task in enumerate(sorted_tasks, start = 1):
+            print(f"{i}. {task.title} | Status: {task.status()} | Priority: {task.priority}")
             found = True
-        if(found == False):
+        if not found:
             print("No tasks to view")
 
     def delete_task(self, index):
@@ -35,7 +36,7 @@ class TaskManager:
                 print(f"{task.title} Successfully Done")
                 task.task_done()
                 found = True
-        if found == False:
+        if not found:
             print(f"No Task such as {title} exists!")
         self.save_tasks()
 
@@ -45,7 +46,8 @@ class TaskManager:
         for task in self.tasks:
             data.append({
                 "title" : task.title,
-                "completed" : task.completed
+                "completed" : task.completed,
+                "priority" : task.priority
             })
 
         with open("tasks.json", "w") as file:
@@ -57,7 +59,7 @@ class TaskManager:
                 data = json.load(file)
 
             for item in data:
-                task = Task(item["title"])
+                task = Task(item["title"], item["priority"])
 
                 if item["completed"]:
                     task.task_done()

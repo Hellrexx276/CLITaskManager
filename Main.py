@@ -16,7 +16,8 @@ while True:
 
     if(choice == 1 ):
         t = input("Enter Name of the task: ")
-        task = Task(t)
+        p = input("Enter Priority of the task: ")
+        task = Task(t, p)
         manager.add_task(task)
     elif(choice == 2):
         manager.view_task()
