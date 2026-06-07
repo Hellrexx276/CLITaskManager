@@ -16,7 +16,12 @@ while True:
 
     if(choice == 1 ):
         t = input("Enter Name of the task: ")
-        p = input("Enter Priority of the task: ")
+        while True:
+            p = input("Enter Priority of the task: ").lower()
+            if p in ["high", "medium", "low"]:
+                break
+            else:
+                print("Invalid priority. Please enter 'high', 'medium', or 'low'.")
         task = Task(t, p)
         manager.add_task(task)
     elif(choice == 2):
@@ -26,7 +31,8 @@ while True:
     elif(choice == 3):
         manager.view_task()
     elif(choice == 4):
-        c = input("Enter Task which is completed: ")
+        manager.view_task()
+        c = int(input("Enter index of the task which is completed: "))
         manager.task_completed(c)
     elif(choice == 5):
         break

@@ -1,11 +1,11 @@
 priority_names = {
-    "High": 1,
-    "Medium": 2,
-    "Low": 3
+    "high" : 1,
+    "medium": 2,
+    "low" : 3
 }
 
 def get_priority(task):
-    return task.priority
+    return priority_names[task.priority]
 
 class Task:
     def __init__(self, title,priority):

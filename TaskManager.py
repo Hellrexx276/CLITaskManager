@@ -7,15 +7,14 @@ class TaskManager:
 
     def add_task(self, task):
         self.tasks.append(task)
+        self.tasks.sort(key=get_priority)
         self.save_tasks()
         print(f"{task.title} successfully added!")
-
         
     def view_task(self):
         print("Tasks: ")
         found = False
-        sorted_tasks = sorted(self.tasks, key=get_priority)
-        for i, task in enumerate(sorted_tasks, start = 1):
+        for i, task in enumerate(self.tasks, start = 1):
             print(f"{i}. {task.title} | Status: {task.status()} | Priority: {task.priority}")
             found = True
         if not found:
@@ -29,16 +28,14 @@ class TaskManager:
         except IndexError:
             print("Invalid Task Number")
 
-    def task_completed(self, title):
-        found = False
-        for task in self.tasks:
-            if task.title == title:
-                print(f"{task.title} Successfully Done")
-                task.task_done()
-                found = True
-        if not found:
-            print(f"No Task such as {title} exists!")
-        self.save_tasks()
+    def task_completed(self, index):
+        try:
+            task = self.tasks[index - 1]
+            print(f"{task.title} Successfully Done")
+            task.task_done()
+            self.save_tasks()
+        except IndexError:
+            print("Invalid Task Number")
 
     def save_tasks(self):
         data = []
